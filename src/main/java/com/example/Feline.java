@@ -14,12 +14,15 @@ public class Feline extends Animal implements Predator {
         return "Кошачьи";
     }
 
-    public int getKittens() {
+    public int getKittens() throws Exception {
         return getKittens(1);
     }
 
-    public int getKittens(int kittensCount) {
-        return kittensCount;
+    public int getKittens(int kittensCount) throws Exception {
+        if (kittensCount >= 0) {
+            return kittensCount;
+        } else { throw new Exception("Неверно указано количество котят");
+        }
     }
 
 }
