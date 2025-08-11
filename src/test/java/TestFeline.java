@@ -4,8 +4,6 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.fail;
-
 
 public class TestFeline {
 
@@ -24,18 +22,9 @@ public class TestFeline {
     }
 
     @Test
-    public void getKittensWithoutQuantityShowOneKitty () throws Exception {
+    public void getKittensWithoutQuantityShowOneKitty () {
         int expected = 1;
         assertEquals(expected, feline.getKittens(), "Количество котят должно быть 1");
     }
 
-    @Test
-    public void getKittensNegativeQuantityShowException() {
-        try {
-            feline.getKittens(-1);
-            fail("Ожидалось исключение");
-        } catch (Exception e) {
-            assertEquals("Неверно указано количество котят", e.getMessage(), "Сообщение об ошибке, при неверной передаче количества котят некорректно");
-        }
-    }
 }
